@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Telefone
+Name[en]=Phone
+Comment=Chamadas
+Comment[en]=Calls
+Exec=mosaic-phone
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/call.svg
+Categories=Telephony;
