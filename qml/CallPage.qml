@@ -77,6 +77,9 @@ Page {
     }
 
     // ---- Background: the contact picture, or the accent colour darkened.
+    // Always dark, as on the phone: the text stays white in both themes.
+    readonly property color callText: "#ffffff"
+    readonly property color callSubtle: "#99ffffff"
     Rectangle { anchors.fill: parent; color: Qt.darker(Theme.accent, 2.2) }
     Image {
         id: photo
@@ -98,7 +101,7 @@ Page {
         Text {
             width: parent.width
             text: page.call.name || ""
-            color: Theme.foreground
+            color: page.callText
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontExtraExtraLarge
             font.weight: Font.Light
@@ -111,7 +114,7 @@ Page {
             width: parent.width
             visible: text.length > 0
             text: [page.call.label || "", page.call.number !== page.call.name ? (page.call.number || "") : ""].filter(s => s.length > 0).join(" ")
-            color: Theme.subtle
+            color: page.callSubtle
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontMedium
             elide: Text.ElideRight
@@ -119,7 +122,7 @@ Page {
         Text {
             width: parent.width
             text: page.statusText
-            color: Theme.foreground
+            color: page.callText
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontMediumLarge
         }
@@ -127,7 +130,7 @@ Page {
             width: parent.width
             visible: page.talking && page.call.others > 0
             text: page.call.others === 1 ? "1 chamada em espera" : page.call.others + " chamadas em espera"
-            color: Theme.subtle
+            color: page.callSubtle
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSmall
         }
@@ -154,6 +157,8 @@ Page {
                 width: (parent.width - parent.spacing) / 2
                 height: 64
                 text: "ignorar"
+                foreground: page.callText
+                pressedText: "#000000"
                 onClicked: page.phone.hangup()
             }
         }
@@ -165,11 +170,11 @@ Page {
             Row {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 10
-                Icon { anchors.verticalCenter: parent.verticalCenter; name: "chat"; size: 22 }
+                Icon { anchors.verticalCenter: parent.verticalCenter; name: "chat"; size: 22; color: page.callText }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "responder com mensagem"
-                    color: Theme.foreground
+                    color: page.callText
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontNormal
                 }
@@ -215,11 +220,21 @@ Page {
         id: volume
         visible: page.talking && page.volumeOpen && !page.keypadOpen
         anchors { left: parent.left; right: parent.right; bottom: buttons.top; margins: Theme.pageMargin }
-        header: "volume"
         from: 0
         to: 1
+        thumbColor: "#ffffff"
         value: page.phone ? page.phone.volume : 0
         onMoved: page.phone.changeVolume(value)
+    }
+
+    // The slider's own header follows the theme; the call screen is dark.
+    Text {
+        visible: volume.visible
+        anchors { left: volume.left; bottom: volume.top }
+        text: "volume"
+        color: page.callSubtle
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSmall
     }
 
     Grid {
@@ -252,7 +267,7 @@ Page {
             width: parent.width - Theme.margin * 2
             text: page.tones
             elide: Text.ElideLeft
-            color: Theme.foreground
+            color: page.callText
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontExtraLarge
             font.weight: Font.Light
@@ -261,6 +276,9 @@ Page {
             width: parent.width
             keyHeight: 64
             showVoicemail: false
+            keyColor: "#1f1f1f"
+            textColor: page.callText
+            lettersColor: page.callSubtle
             onTyped: (key) => page.sendTone(key)
             onHeld: (key) => page.sendTone(key)
         }
@@ -271,7 +289,7 @@ Page {
             Text {
                 anchors.centerIn: parent
                 text: "ocultar teclado"
-                color: Theme.foreground
+                color: page.callText
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontNormal
             }
@@ -288,11 +306,11 @@ Page {
         Row {
             anchors.centerIn: parent
             spacing: 12
-            Icon { anchors.verticalCenter: parent.verticalCenter; name: "call_end"; size: 28 }
+            Icon { anchors.verticalCenter: parent.verticalCenter; name: "call_end"; size: 28; color: "#ffffff" }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "encerrar chamada"
-                color: Theme.foreground
+                color: "#ffffff"
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontMediumLarge
             }

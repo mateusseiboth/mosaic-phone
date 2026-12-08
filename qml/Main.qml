@@ -94,7 +94,7 @@ Window {
             width: parent.width - Theme.pageMargin * 2
             elide: Text.ElideRight
             text: "Toque para voltar à chamada"
-            color: Theme.foreground
+            color: "#ffffff"
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSmall
         }
@@ -122,7 +122,8 @@ Window {
     }
 
     // Development: `--screenshots=<dir>` (with MOSAIC_PHONE_DEMO=1) saves the
-    // history, its menu, the keypad, an incoming call and a call.
+    // history, its menu, the keypad, an incoming call and a call (with its
+    // volume and keypad).
     Timer {
         readonly property string dir: {
             const a = Qt.application.arguments.find(s => s.startsWith("--screenshots="))
@@ -145,6 +146,10 @@ Window {
                 () => phone.accept(),
                 () => {},
                 () => save("call"),
+                () => { stack.currentItem.volumeOpen = true },
+                () => save("call-volume"),
+                () => { stack.currentItem.volumeOpen = false; stack.currentItem.keypadOpen = true },
+                () => save("call-keypad"),
                 () => phone.hangup(),
             ]
             if (step < steps.length) steps[step]()

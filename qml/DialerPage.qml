@@ -91,11 +91,11 @@ Page {
             Row {
                 anchors.centerIn: parent
                 spacing: 8
-                Icon { anchors.verticalCenter: parent.verticalCenter; name: "person_add"; size: 22 }
+                Icon { anchors.verticalCenter: parent.verticalCenter; name: "person_add"; size: 22; color: save.pressed ? "#ffffff" : Theme.foreground }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "salvar"
-                    color: Theme.foreground
+                    color: save.pressed ? "#ffffff" : Theme.foreground
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontNormal
                 }
@@ -111,11 +111,11 @@ Page {
             Row {
                 anchors.centerIn: parent
                 spacing: 10
-                Icon { anchors.verticalCenter: parent.verticalCenter; name: "call"; size: 24 }
+                Icon { anchors.verticalCenter: parent.verticalCenter; name: "call"; size: 24; color: "#ffffff" }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "chamar"
-                    color: Theme.foreground
+                    color: "#ffffff"
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontMediumLarge
                 }
