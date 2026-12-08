@@ -2,7 +2,8 @@ import QtQuick
 import Mosaic.Controls
 
 // Square in-call button: glyph over a lower-case label on a translucent
-// square. `checked` (mute, speaker, hold on) fills it white.
+// square. `checked` (mute, speaker, hold on) fills it white. The call
+// screen is always dark, so the colours are fixed in both themes.
 Tilt {
     id: button
 
@@ -16,7 +17,7 @@ Tilt {
 
     Rectangle {
         anchors.fill: parent
-        color: button.lit ? Theme.foreground : "#26ffffff"
+        color: button.lit ? "#ffffff" : "#26ffffff"
     }
 
     Column {
@@ -27,7 +28,7 @@ Tilt {
             anchors.horizontalCenter: parent.horizontalCenter
             name: button.icon
             size: 30
-            color: button.lit ? Theme.background : Theme.foreground
+            color: button.lit ? "#000000" : "#ffffff"
         }
         Text {
             width: parent.width
@@ -35,7 +36,7 @@ Tilt {
             wrapMode: Text.WordWrap
             maximumLineCount: 2
             text: button.text
-            color: button.lit ? Theme.background : Theme.foreground
+            color: button.lit ? "#000000" : "#ffffff"
             font.family: Theme.fontFamily
             font.pixelSize: 14
         }

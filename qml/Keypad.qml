@@ -10,6 +10,11 @@ Grid {
     property real keyHeight: 72
     // Key 1 shows the voicemail glyph (hold it to call voicemail).
     property bool showVoicemail: true
+    // Key and text colours: the theme's on the dialer; the call screen,
+    // always dark, passes its own.
+    property color keyColor: Theme.chrome
+    property color textColor: Theme.foreground
+    property color lettersColor: Theme.subtle
     signal typed(string key)
     signal held(string key)
 
@@ -32,7 +37,7 @@ Grid {
 
             width: pad.keyWidth
             height: pad.keyHeight
-            color: area.pressed ? Theme.accent : Theme.chrome
+            color: area.pressed ? Theme.accent : pad.keyColor
 
             Row {
                 anchors.centerIn: parent
@@ -40,7 +45,7 @@ Grid {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: key.modelData.digit
-                    color: Theme.foreground
+                    color: area.pressed ? "#ffffff" : pad.textColor
                     font.family: Theme.fontFamily
                     font.pixelSize: 36
                     font.weight: Font.Light
@@ -49,7 +54,7 @@ Grid {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: key.modelData.letters.length > 0
                     text: key.modelData.letters
-                    color: Theme.subtle
+                    color: area.pressed ? "#ccffffff" : pad.lettersColor
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSmall
                 }
@@ -58,6 +63,7 @@ Grid {
                     visible: pad.showVoicemail && key.modelData.digit === "1"
                     name: "voicemail"
                     size: 18
+                    color: area.pressed ? "#ffffff" : pad.textColor
                     opacity: 0.6
                 }
             }

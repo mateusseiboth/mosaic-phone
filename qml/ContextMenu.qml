@@ -1,8 +1,9 @@
 import QtQuick
 import Mosaic.Controls
 
-// Press-and-hold menu as on Windows Phone 8: a light panel swings down
-// from the top with lower-case entries, the rest dims. The page makes its
+// Press-and-hold menu as on Windows Phone 8: a panel in the foreground
+// colour (light on the dark theme, dark on the light one) swings down from
+// the top with lower-case entries, the rest dims. The page makes its
 // own content recede while `open` (see HistoryPage).
 Item {
     id: menu
@@ -30,7 +31,9 @@ Item {
         id: panel
         width: parent.width
         height: entries.height + Theme.margin * 2
-        color: Theme.foreground
+        // The foreground brush, opaque: the light theme's is translucent
+        // black and would let the page show through the menu.
+        color: Theme.light ? "#000000" : Theme.foreground
         transform: Rotation {
             origin.y: 0
             axis { x: 1; y: 0; z: 0 }
